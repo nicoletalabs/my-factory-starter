@@ -7,4 +7,4 @@
 - [x] Clear completed lines and update the displayed score and line count.
 - [x] Add hard drop and pause/resume controls, showing pause status without exceeding the display height.
 - [x] Detect blocked spawns, display game over and the final score within 24 rows, and support restarting or quitting with terminal state restored on exit.
-- [ ] Add automated tests for core game rules and display height, and document startup and controls after verifying a complete playable game with `npm start`.
+- [x] Add automated tests for core game rules and display height, and document startup and controls after verifying a complete playable game with `npm start`.
