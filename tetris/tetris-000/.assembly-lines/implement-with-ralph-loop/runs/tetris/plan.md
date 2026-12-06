@@ -2,7 +2,7 @@
 - [x] Render an empty 10-column, 20-row board with borders, score, and a compact controls legend, keeping the complete display within 24 terminal rows.
 - [x] Add the seven tetromino shapes, randomized piece selection, and a visible active piece that spawns on the board.
 - [x] Add left and right keyboard movement with collision checks against board boundaries and settled blocks.
-- [ ] Add keyboard rotation with collision checks so pieces cannot rotate outside the board or through settled blocks.
+- [x] Add keyboard rotation with collision checks so pieces cannot rotate outside the board or through settled blocks.
 - [ ] Add timed gravity, soft drop, and piece locking, spawning the next piece after each lock.
 - [ ] Clear completed lines and update the displayed score and line count.
 - [ ] Add hard drop and pause/resume controls, showing pause status without exceeding the display height.
