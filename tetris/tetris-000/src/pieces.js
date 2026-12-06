@@ -22,4 +22,21 @@ function createPiece(random = Math.random) {
   };
 }
 
-module.exports = { SHAPES, createPiece };
+function canPlace(board, piece, x = piece.x, y = piece.y) {
+  return piece.shape.every((row, dy) => row.every((cell, dx) => {
+    if (!cell) return true;
+    const targetX = x + dx;
+    const targetY = y + dy;
+    return targetY >= 0 && targetY < board.length &&
+      targetX >= 0 && targetX < board[targetY].length &&
+      !board[targetY][targetX];
+  }));
+}
+
+function movePiece(board, piece, dx) {
+  if (!canPlace(board, piece, piece.x + dx, piece.y)) return false;
+  piece.x += dx;
+  return true;
+}
+
+module.exports = { SHAPES, createPiece, canPlace, movePiece };

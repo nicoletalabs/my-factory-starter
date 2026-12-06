@@ -23,7 +23,7 @@ function renderScreen(board, score = 0, lines = 0, activePiece = null) {
     border,
     ...visibleBoard.map(row => `|${row.map(cell => cell ? '[]' : '  ').join('')}|`),
     border,
-    'Ctrl+C: quit',
+    'Left/Right: move  Ctrl+C: quit',
   ].join('\n');
 }
 

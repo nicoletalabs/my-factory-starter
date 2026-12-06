@@ -1,6 +1,6 @@
 const readline = require('node:readline');
 const { createBoard, renderScreen } = require('./screen');
-const { createPiece } = require('./pieces');
+const { createPiece, movePiece } = require('./pieces');
 
 const { stdin, stdout } = process;
 const board = createBoard();
@@ -13,6 +13,12 @@ function restoreTerminal() {
   restored = true;
   if (stdin.isTTY) stdin.setRawMode(Boolean(wasRaw));
   if (stdout.isTTY) stdout.write('\x1b[?25h\x1b[?1049l');
+}
+
+function draw() {
+  if (stdout.isTTY) stdout.write('\x1b[H');
+  // No trailing newline: a 24-row screen must not scroll a 24-row terminal.
+  stdout.write(renderScreen(board, 0, 0, activePiece));
 }
 
 function quit() {
@@ -31,11 +37,14 @@ if (stdin.isTTY) {
   stdin.resume();
   stdin.on('keypress', (_text, key) => {
     if (key && key.ctrl && key.name === 'c') quit();
+    if (key && (key.name === 'left' || key.name === 'right')) {
+      const dx = key.name === 'left' ? -1 : 1;
+      if (movePiece(board, activePiece, dx)) draw();
+    }
   });
 }
 
 if (stdout.isTTY) {
   stdout.write('\x1b[?1049h\x1b[?25l\x1b[2J\x1b[H');
 }
-// No trailing newline: a 24-row screen must not scroll a 24-row terminal.
-stdout.write(renderScreen(board, 0, 0, activePiece));
+draw();
