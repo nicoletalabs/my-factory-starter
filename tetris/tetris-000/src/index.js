@@ -1,6 +1,6 @@
 const readline = require('node:readline');
 const { createBoard, renderScreen } = require('./screen');
-const { createPiece, movePiece } = require('./pieces');
+const { createPiece, movePiece, rotatePiece } = require('./pieces');
 
 const { stdin, stdout } = process;
 const board = createBoard();
@@ -40,6 +40,9 @@ if (stdin.isTTY) {
     if (key && (key.name === 'left' || key.name === 'right')) {
       const dx = key.name === 'left' ? -1 : 1;
       if (movePiece(board, activePiece, dx)) draw();
+    }
+    if (key && key.name === 'up') {
+      if (rotatePiece(board, activePiece)) draw();
     }
   });
 }
