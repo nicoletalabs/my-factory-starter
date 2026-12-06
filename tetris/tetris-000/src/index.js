@@ -1,0 +1,37 @@
+const readline = require('node:readline');
+
+const { stdin, stdout } = process;
+const screen = ['TETRIS', '', 'Ctrl+C: quit'].join('\n');
+let restored = false;
+const wasRaw = stdin.isRaw;
+
+function restoreTerminal() {
+  if (restored) return;
+  restored = true;
+  if (stdin.isTTY) stdin.setRawMode(Boolean(wasRaw));
+  if (stdout.isTTY) stdout.write('\x1b[?25h\x1b[?1049l');
+}
+
+function quit() {
+  restoreTerminal();
+  stdin.pause();
+  process.exit(0);
+}
+
+process.on('exit', restoreTerminal);
+process.on('SIGINT', quit);
+process.on('SIGTERM', quit);
+
+if (stdin.isTTY) {
+  readline.emitKeypressEvents(stdin);
+  stdin.setRawMode(true);
+  stdin.resume();
+  stdin.on('keypress', (_text, key) => {
+    if (key && key.ctrl && key.name === 'c') quit();
+  });
+}
+
+if (stdout.isTTY) {
+  stdout.write('\x1b[?1049h\x1b[?25l\x1b[2J\x1b[H');
+}
+stdout.write(`${screen}\n`);
