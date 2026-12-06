@@ -1,7 +1,8 @@
 const readline = require('node:readline');
+const { createBoard, renderScreen } = require('./screen');
 
 const { stdin, stdout } = process;
-const screen = ['TETRIS', '', 'Ctrl+C: quit'].join('\n');
+const board = createBoard();
 let restored = false;
 const wasRaw = stdin.isRaw;
 
@@ -34,4 +35,5 @@ if (stdin.isTTY) {
 if (stdout.isTTY) {
   stdout.write('\x1b[?1049h\x1b[?25l\x1b[2J\x1b[H');
 }
-stdout.write(`${screen}\n`);
+// No trailing newline: a 24-row screen must not scroll a 24-row terminal.
+stdout.write(renderScreen(board));
