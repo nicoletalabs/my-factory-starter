@@ -1,16 +1,18 @@
 const readline = require('node:readline');
 const { createBoard, renderScreen } = require('./screen');
-const { createPiece, movePiece, rotatePiece } = require('./pieces');
+const { createPiece, movePiece, rotatePiece, dropPiece } = require('./pieces');
 
 const { stdin, stdout } = process;
 const board = createBoard();
-const activePiece = createPiece();
+let activePiece = createPiece();
+let gravityTimer;
 let restored = false;
 const wasRaw = stdin.isRaw;
 
 function restoreTerminal() {
   if (restored) return;
   restored = true;
+  clearInterval(gravityTimer);
   if (stdin.isTTY) stdin.setRawMode(Boolean(wasRaw));
   if (stdout.isTTY) stdout.write('\x1b[?25h\x1b[?1049l');
 }
@@ -19,6 +21,11 @@ function draw() {
   if (stdout.isTTY) stdout.write('\x1b[H');
   // No trailing newline: a 24-row screen must not scroll a 24-row terminal.
   stdout.write(renderScreen(board, 0, 0, activePiece));
+}
+
+function drop() {
+  activePiece = dropPiece(board, activePiece);
+  draw();
 }
 
 function quit() {
@@ -44,7 +51,9 @@ if (stdin.isTTY) {
     if (key && key.name === 'up') {
       if (rotatePiece(board, activePiece)) draw();
     }
+    if (key && key.name === 'down') drop();
   });
+  gravityTimer = setInterval(drop, 700);
 }
 
 if (stdout.isTTY) {

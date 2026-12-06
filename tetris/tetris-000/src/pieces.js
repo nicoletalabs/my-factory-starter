@@ -47,4 +47,17 @@ function rotatePiece(board, piece) {
   return true;
 }
 
-module.exports = { SHAPES, createPiece, canPlace, movePiece, rotatePiece };
+function dropPiece(board, piece, random = Math.random) {
+  // A blocked spawn must not overwrite settled cells.
+  if (!canPlace(board, piece)) return piece;
+  if (canPlace(board, piece, piece.x, piece.y + 1)) {
+    piece.y += 1;
+    return piece;
+  }
+  piece.shape.forEach((row, dy) => row.forEach((cell, dx) => {
+    if (cell) board[piece.y + dy][piece.x + dx] = piece.type;
+  }));
+  return createPiece(random);
+}
+
+module.exports = { SHAPES, createPiece, canPlace, movePiece, rotatePiece, dropPiece };
