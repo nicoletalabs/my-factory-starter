@@ -1,12 +1,13 @@
 const readline = require('node:readline');
 const { createBoard, renderScreen } = require('./screen');
-const { createPiece, movePiece, rotatePiece, dropPiece, clearLines } = require('./pieces');
+const { createPiece, movePiece, rotatePiece, dropPiece, hardDropPiece, clearLines } = require('./pieces');
 
 const { stdin, stdout } = process;
 const board = createBoard();
 let activePiece = createPiece();
 let score = 0;
 let lines = 0;
+let paused = false;
 let gravityTimer;
 let restored = false;
 const wasRaw = stdin.isRaw;
@@ -22,12 +23,13 @@ function restoreTerminal() {
 function draw() {
   if (stdout.isTTY) stdout.write('\x1b[H');
   // No trailing newline: a 24-row screen must not scroll a 24-row terminal.
-  stdout.write(renderScreen(board, score, lines, activePiece));
+  stdout.write(renderScreen(board, score, lines, activePiece, paused));
 }
 
-function drop() {
+function drop(hard = false) {
+  if (paused) return;
   const previousPiece = activePiece;
-  activePiece = dropPiece(board, activePiece);
+  activePiece = hard ? hardDropPiece(board, activePiece) : dropPiece(board, activePiece);
   if (activePiece !== previousPiece) {
     const cleared = clearLines(board);
     lines += cleared;
@@ -53,6 +55,13 @@ if (stdin.isTTY) {
   stdin.resume();
   stdin.on('keypress', (_text, key) => {
     if (key && key.ctrl && key.name === 'c') quit();
+    if (key && key.name === 'p') {
+      paused = !paused;
+      draw();
+      return;
+    }
+    if (paused) return;
+    if (key && key.name === 'space') drop(true);
     if (key && (key.name === 'left' || key.name === 'right')) {
       const dx = key.name === 'left' ? -1 : 1;
       if (movePiece(board, activePiece, dx)) draw();

@@ -60,6 +60,12 @@ function dropPiece(board, piece, random = Math.random) {
   return createPiece(random);
 }
 
+function hardDropPiece(board, piece, random = Math.random) {
+  if (!canPlace(board, piece)) return piece;
+  while (canPlace(board, piece, piece.x, piece.y + 1)) piece.y += 1;
+  return dropPiece(board, piece, random);
+}
+
 function clearLines(board) {
   const remaining = board.filter(row => !row.every(Boolean));
   const cleared = board.length - remaining.length;
@@ -69,4 +75,4 @@ function clearLines(board) {
   return cleared;
 }
 
-module.exports = { SHAPES, createPiece, canPlace, movePiece, rotatePiece, dropPiece, clearLines };
+module.exports = { SHAPES, createPiece, canPlace, movePiece, rotatePiece, dropPiece, hardDropPiece, clearLines };

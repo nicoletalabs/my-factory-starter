@@ -5,7 +5,7 @@ function createBoard() {
   return Array.from({ length: BOARD_HEIGHT }, () => Array(BOARD_WIDTH).fill(null));
 }
 
-function renderScreen(board, score = 0, lines = 0, activePiece = null) {
+function renderScreen(board, score = 0, lines = 0, activePiece = null, paused = false) {
   // Overlay the falling piece without changing the settled board.
   const visibleBoard = board.map(row => [...row]);
   if (activePiece) {
@@ -19,11 +19,11 @@ function renderScreen(board, score = 0, lines = 0, activePiece = null) {
   }
   const border = `+${'-'.repeat(BOARD_WIDTH * 2)}+`;
   return [
-    `TETRIS  Score: ${score}  Lines: ${lines}`,
+    `TETRIS  Score: ${score}  Lines: ${lines}${paused ? '  PAUSED' : '        '}`,
     border,
     ...visibleBoard.map(row => `|${row.map(cell => cell ? '[]' : '  ').join('')}|`),
     border,
-    'Left/Right: move  Up: rotate  Down: drop  Ctrl+C: quit',
+    'Arrows: move/rotate  Space: drop  P: pause  Ctrl+C: quit',
   ].join('\n');
 }
 
