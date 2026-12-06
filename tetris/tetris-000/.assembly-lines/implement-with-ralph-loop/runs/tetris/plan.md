@@ -1,0 +1,10 @@
+- [ ] Set up a Node.js project with `npm start` that displays a terminal game screen and exits cleanly on Ctrl+C.
+- [ ] Render an empty 10-column, 20-row board with borders, score, and a compact controls legend, keeping the complete display within 24 terminal rows.
+- [ ] Add the seven tetromino shapes, randomized piece selection, and a visible active piece that spawns on the board.
+- [ ] Add left and right keyboard movement with collision checks against board boundaries and settled blocks.
+- [ ] Add keyboard rotation with collision checks so pieces cannot rotate outside the board or through settled blocks.
+- [ ] Add timed gravity, soft drop, and piece locking, spawning the next piece after each lock.
+- [ ] Clear completed lines and update the displayed score and line count.
+- [ ] Add hard drop and pause/resume controls, showing pause status without exceeding the display height.
+- [ ] Detect blocked spawns, display game over and the final score within 24 rows, and support restarting or quitting with terminal state restored on exit.
+- [ ] Add automated tests for core game rules and display height, and document startup and controls after verifying a complete playable game with `npm start`.
