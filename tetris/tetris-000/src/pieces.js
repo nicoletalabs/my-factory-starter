@@ -60,4 +60,13 @@ function dropPiece(board, piece, random = Math.random) {
   return createPiece(random);
 }
 
-module.exports = { SHAPES, createPiece, canPlace, movePiece, rotatePiece, dropPiece };
+function clearLines(board) {
+  const remaining = board.filter(row => !row.every(Boolean));
+  const cleared = board.length - remaining.length;
+  const emptyRows = Array.from({ length: cleared }, () =>
+    Array(board[0].length).fill(null));
+  board.splice(0, board.length, ...emptyRows, ...remaining);
+  return cleared;
+}
+
+module.exports = { SHAPES, createPiece, canPlace, movePiece, rotatePiece, dropPiece, clearLines };

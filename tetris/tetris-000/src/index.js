@@ -1,10 +1,12 @@
 const readline = require('node:readline');
 const { createBoard, renderScreen } = require('./screen');
-const { createPiece, movePiece, rotatePiece, dropPiece } = require('./pieces');
+const { createPiece, movePiece, rotatePiece, dropPiece, clearLines } = require('./pieces');
 
 const { stdin, stdout } = process;
 const board = createBoard();
 let activePiece = createPiece();
+let score = 0;
+let lines = 0;
 let gravityTimer;
 let restored = false;
 const wasRaw = stdin.isRaw;
@@ -20,11 +22,18 @@ function restoreTerminal() {
 function draw() {
   if (stdout.isTTY) stdout.write('\x1b[H');
   // No trailing newline: a 24-row screen must not scroll a 24-row terminal.
-  stdout.write(renderScreen(board, 0, 0, activePiece));
+  stdout.write(renderScreen(board, score, lines, activePiece));
 }
 
 function drop() {
+  const previousPiece = activePiece;
   activePiece = dropPiece(board, activePiece);
+  if (activePiece !== previousPiece) {
+    const cleared = clearLines(board);
+    lines += cleared;
+    // Standard single/double/triple/Tetris scoring at a fixed level.
+    score += [0, 100, 300, 500, 800][cleared];
+  }
   draw();
 }
 
