@@ -1,0 +1,28 @@
+
+> terminal-tetris@1.0.0 start
+> node src/index.js
+
+TETRIS  Score: 0  Lines: 0
++--------------------+
+|      [][]          |
+|        [][]        |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
+|                    |
++--------------------+
+Left/Right: move  Up: rotate  Down: drop  Ctrl+C: quit

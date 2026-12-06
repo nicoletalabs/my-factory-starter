@@ -3,7 +3,7 @@
 - [x] Add the seven tetromino shapes, randomized piece selection, and a visible active piece that spawns on the board.
 - [x] Add left and right keyboard movement with collision checks against board boundaries and settled blocks.
 - [x] Add keyboard rotation with collision checks so pieces cannot rotate outside the board or through settled blocks.
-- [ ] Add timed gravity, soft drop, and piece locking, spawning the next piece after each lock.
+- [x] Add timed gravity, soft drop, and piece locking, spawning the next piece after each lock.
 - [ ] Clear completed lines and update the displayed score and line count.
 - [ ] Add hard drop and pause/resume controls, showing pause status without exceeding the display height.
 - [ ] Detect blocked spawns, display game over and the final score within 24 rows, and support restarting or quitting with terminal state restored on exit.
