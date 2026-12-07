@@ -6,3 +6,8 @@
 
 # The reference factory binary that bin/get-reference-factory downloads.
 bin/reference-factory
+
+# C# factory build output.
+factory/**/bin/
+factory/**/obj/
+factory/**/TestResults/

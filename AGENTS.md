@@ -29,3 +29,8 @@ Skills, in `.agents/skills/` at the repository's root:
 - **implement-fast** — when the student wants you to just build the iteration.
 
 If your harness doesn't load skills, read the skill's `SKILL.md` and follow it.
+
+## Checks
+
+Run `./test` from `factory/` for the Reqnroll suite (excludes `@real-agent`).
+Run `./test --real-agent` from `factory/` to select the real-agent examples explicitly.

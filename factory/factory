@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+factory_dir=$(dirname "$(readlink -f "$0")")
+exec dotnet run --project "$factory_dir/src/Factory.csproj" --verbosity quiet --no-launch-profile -- "$@"
